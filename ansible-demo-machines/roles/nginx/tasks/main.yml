@@ -55,6 +55,14 @@
     group: root
     mode: '0644'
 
+- name: Ensure nginx ssl directory exists
+  ansible.builtin.file:
+    path: /etc/nginx/ssl
+    state: directory
+    owner: root
+    group: root
+    mode: 0750
+
 - name: Create diffie hellman ephemeral parameters for nginx
   community.crypto.openssl_dhparam:
     path: /etc/nginx/ssl/dhparam.pem
