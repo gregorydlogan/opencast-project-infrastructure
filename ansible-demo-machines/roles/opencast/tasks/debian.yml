@@ -7,6 +7,9 @@
 - name: Install opencast dependencies
   ansible.builtin.package:
     name:
+      # tar is needed for decompressing the nightly builds
+      - tar
+      # Core opencast
       - openjdk-21-jre-headless
       - curl
       - ffmpeg-dist
