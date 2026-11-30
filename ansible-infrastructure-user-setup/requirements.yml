@@ -1,0 +1,14 @@
+---
+roles:
+  - name: lkiesow.verify_galaxy_versions
+    version: 1.2.1
+  - src: https://github.com/virtUOS/user_setup.git
+    scm: git
+    version: 1.0.0
+  - src: https://github.com/UOS-RZ/secure_sshd.git
+    scm: git
+    version: 1.1.2
+
+collections:
+  - name: ansible.posix
+    version: 2.2.2

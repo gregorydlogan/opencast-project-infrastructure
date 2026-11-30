@@ -1,0 +1,43 @@
+---
+- name: Set up users on Opencast infrastructure servers
+  hosts: all
+  become: true
+
+  vars:
+    admins:
+      - name: lars
+        key: file:pub-keys/lars.pub
+      - name: greglogan
+        key: file:pub-keys/greglogan.pub
+
+  roles:
+
+    # Ensure we use the correct versions of ansible roles
+    - role: lkiesow.verify_galaxy_versions
+
+    # Manage admin accounts
+    # Users removed from this list will be deleted from the servers.
+    - role: user_setup
+      user_setup_admins: '{{ admins }}'
+
+    # Secure sshd with root login disabled
+    - role: secure_sshd
+      sshd_root_login: 'no'
+
+  tasks:
+
+    - name: Install epel (rh)
+      ansible.builtin.package:
+        state: present
+        name: epel-release
+      when: ansible_os_family == 'RedHat'
+
+    - name: Install base tools
+      ansible.builtin.package:
+        state: latest
+        name:
+          - git
+          - htop
+          - nload
+          - vim
+          - zsh
