@@ -44,6 +44,7 @@
     name:
       - nginx
       - nginx-module-acme
+      - python3-cryptography #for creating the dh parameters later
     state: present
 
 - name: Configure Nginx mime types
