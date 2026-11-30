@@ -26,6 +26,6 @@
 - name: Set default java
   community.general.alternatives:
     name: java
-    family: java-{{ java_version }}-openjdk.x86_64
+    family: /usr/lib/jvm/java-{{ java_version }}-openjdk/bin/java
     state: selected
   become: true
